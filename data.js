@@ -4,6 +4,10 @@
 // Para incluir uma nova edição, adicione uma linha no topo da lista: todo o site se recalcula.
 //   sena / quina / quadra: [apostas ganhadoras, prêmio por aposta em R$]
 //   apostas: combinações de 6 números vendidas (arrecadação ÷ preço da aposta simples no ano)
+// Próxima edição, ainda sem resultado. Aparece como "Em breve" na tabela e some
+// sozinha quando o concurso dela entrar em RESULTADOS.
+const PROXIMA = { edicao: 2026, concurso: 3100, data: "01/01/2027" };
+
 const RESULTADOS = [
     { edicao: 2025, concurso: 2955, data: "01/01/2026", dezenas: [9, 13, 21, 32, 33, 59], sena: [6, 181892881.09], quina: [3921, 11931.42], quadra: [308315, 216.76], apostas: 508738620 },
     { edicao: 2024, concurso: 2810, data: "31/12/2024", dezenas: [1, 17, 19, 29, 50, 57], sena: [8, 79435770.67], quina: [2201, 65895.79], quadra: [190779, 1086.04], apostas: 498059361 },

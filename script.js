@@ -336,9 +336,18 @@
     /* ---------- Resultados ---------- */
 
     const faixaPremio = (nome, [ganhadores, valor]) =>
-        `<div><dt>${nome}</dt><dd>${plural(ganhadores, 'aposta', 'apostas')} de ${reais(valor)}</dd></div>`;
+        `<div><dt>${nome}</dt><dd>${plural(ganhadores, 'aposta', 'apostas')} de ${reais(valor)}</dd><dd class="soma">Total: ${reais(ganhadores * valor)}</dd></div>`;
+    const totalPago = (r) => [r.sena, r.quina, r.quadra].reduce((s, [ganhadores, valor]) => s + ganhadores * valor, 0);
 
-    $('tabelaResultados').tBodies[0].innerHTML = RESULTADOS.map((r) => `
+    const emBreve = RESULTADOS.some((r) => r.concurso === PROXIMA.concurso) ? '' : `
+        <tr>
+            <th scope="row" data-rotulo="Edição">${PROXIMA.edicao}</th>
+            <td data-rotulo="Concurso">${PROXIMA.concurso}</td>
+            <td data-rotulo="Data do sorteio">${PROXIMA.data}</td>
+            <td class="dezenas" colspan="2"><span class="em-breve">Em breve</span></td>
+        </tr>`;
+
+    $('tabelaResultados').tBodies[0].innerHTML = emBreve + RESULTADOS.map((r) => `
         <tr>
             <th scope="row" data-rotulo="Edição">${r.edicao}</th>
             <td data-rotulo="Concurso">${r.concurso}</td>
@@ -347,7 +356,7 @@
             <td class="acao"><button type="button" class="ver" aria-expanded="false" aria-controls="premio${r.edicao}">Ver premiação</button></td>
         </tr>
         <tr class="premiacao" id="premio${r.edicao}" hidden>
-            <td colspan="5"><dl>${faixaPremio('Sena', r.sena)}${faixaPremio('Quina', r.quina)}${faixaPremio('Quadra', r.quadra)}</dl></td>
+            <td colspan="5"><dl><div class="total-pago"><dt>Total da premiação</dt><dd>${reais(totalPago(r))}</dd></div>${faixaPremio('Sena', r.sena)}${faixaPremio('Quina', r.quina)}${faixaPremio('Quadra', r.quadra)}</dl></td>
         </tr>`).join('');
 
     $('tabelaResultados').addEventListener('click', (e) => {

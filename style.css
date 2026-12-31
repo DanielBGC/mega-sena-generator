@@ -227,6 +227,10 @@ td strong { font-weight: 700; }
 .premiacao td { background: var(--menta); }
 .premiacao dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .premiacao dt { font-weight: 700; }
+.premiacao .soma { color: var(--tinta-2); font-size: 0.9rem; }
+.premiacao .total-pago { grid-column: 1 / -1; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+.total-pago dd { font-size: 1.5rem; line-height: 1.25; font-weight: 800; letter-spacing: -0.01em; color: var(--verde); }
+.em-breve { display: inline-block; padding: 6px 14px; border-radius: 99px; background: #fff5d6; font-size: 0.95rem; font-weight: 700; }
 
 /* Prêmios */
 .numeros { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 28px 0; }
