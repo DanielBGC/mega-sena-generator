@@ -1,4 +1,4 @@
-// Resultados oficiais da Mega da Virada, conferidos na API da CAIXA em 25/12/2026.
+// Resultados oficiais da Mega da Virada, conferidos na API da CAIXA em 01/01/2027.
 // Fonte: https://servicebus2.caixa.gov.br/portaldeloterias/api/megasena/<concurso>
 //
 // Para incluir uma nova edição, adicione uma linha no topo da lista: todo o site se recalcula.
@@ -9,6 +9,7 @@
 const PROXIMA = { edicao: 2026, concurso: 3100, data: "01/01/2027" };
 
 const RESULTADOS = [
+    { edicao: 2026, concurso: 3100, data: "01/01/2027", dezenas: [5, 15, 35, 49, 54, 59], sena: [7, 129299651.00], quina: [1927, 20358.90], quadra: [137101, 408.78], apostas: 426620611 },
     { edicao: 2025, concurso: 2955, data: "01/01/2026", dezenas: [9, 13, 21, 32, 33, 59], sena: [6, 181892881.09], quina: [3921, 11931.42], quadra: [308315, 216.76], apostas: 508738620 },
     { edicao: 2024, concurso: 2810, data: "31/12/2024", dezenas: [1, 17, 19, 29, 50, 57], sena: [8, 79435770.67], quina: [2201, 65895.79], quadra: [190779, 1086.04], apostas: 498059361 },
     { edicao: 2023, concurso: 2670, data: "31/12/2023", dezenas: [21, 24, 33, 41, 48, 56], sena: [5, 117778204.25], quina: [1996, 70083.58], quadra: [164379, 1215.71], apostas: 485250550 },
